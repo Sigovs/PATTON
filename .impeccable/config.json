@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "helvetica",
+        "createdAt": "2026-12-17T23:36:21.446Z",
+        "reason": "Brand carrier: Helvetica Neue is the live pattonmotors.com face, fixed as a carrier in the project's redesign memory; this is a polish of the live theme, not a new type system"
+      }
+    ]
+  }
+}

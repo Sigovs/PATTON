@@ -1,0 +1,487 @@
+/* ==========================================================================
+   Patton Motors — hero over the live AAN theme, round 2
+   Idea: the room is the pitch. Patton's floor, full screen; the business's own
+   line; four ways in that stand on the film. Everything else goes quiet.
+
+   One voice per role, taken from v6 (the hero Alex called the most resolved):
+     display  — Oswald 600, uppercase              (claim, route names)
+     labels   — Roboto Condensed 500, tracked caps (nav, utility, route labels)
+     language — Roboto Condensed 300               (the one sentence)
+   Gold lives in the logo and nowhere else.
+   Loads AFTER the theme's style.css. Every value resolves to a token below.
+   ========================================================================== */
+
+:root {
+  /* ground and ink (v6, measured there) */
+  --ink:      #0A0C0E;
+  --ink-2:    #12161A;
+  --bone:     #E8EBED;
+  --bone-86:  rgba(232, 235, 237, .86);
+  --bone-72:  rgba(232, 235, 237, .72);
+  --rule:     rgba(232, 235, 237, .16);
+  --rule-hi:  rgba(232, 235, 237, .38);
+  --gold:     #CA912B;            /* the logo's modal stop; outside the logo only on the route facts */
+  --chev-r:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3.5 1.5 7 5 3.5 8.5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  /* glass — one recipe: dropdowns, route cards, pause control */
+  --glass:      rgba(10, 12, 14, .46);
+  --glass-hi:   rgba(10, 12, 14, .64);
+  --glass-blur: blur(18px) saturate(140%);
+
+  /* faces */
+  --f-disp: "Oswald", "Helvetica Neue", Impact, sans-serif;
+  --f:      "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+
+  /* type scale (v6) — 14px is the functional floor */
+  --t-mega:  clamp(46px, 6.25vw, 96px);
+  --t-route: clamp(22px, 1.8vw, 26px);
+  --t-mid:   clamp(20px, 1.95vw, 28px);
+  --t-nav:   15px;
+  --t-label: 14px;
+  --track:   .12em;
+
+  /* space (v6, 4px base) */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+
+  /* geometry */
+  --edge:    5vw;                 /* one left axis: header, claim, routes */
+  --util-h:  44px;
+  --main-h:  80px;
+  --hdr-h:   calc(var(--util-h) + var(--main-h));
+  --route-h: 112px;
+  --foot:    var(--s-6);          /* routes clear the bottom of the frame */
+  --icon:    16px;
+
+  --ease:   cubic-bezier(.22, 1, .36, 1);
+  --d-fast: 180ms;
+  --d-ui:   260ms;
+  --d-glow: 600ms;                 /* the edge light fading in / out */
+  --d-follow: 220ms;               /* the light catching up with the pointer */
+  --glow-r: 220px;                 /* reach of the edge light */
+  --lift: -8px;                    /* hover lift of a route card */
+  --d-recede: 700ms;               /* lift, step-back, shadow — slow and soft */
+  --ease-soft: cubic-bezier(.33, 1, .68, 1);   /* ease-out-cubic: no snap at the start */
+  --recede-o: .55;                 /* the other doors while one is chosen */
+  --recede-s: .98;
+}
+
+/* ---------- links: both states named, or Bootstrap's underline returns ---------- */
+#header a, #header a:hover, #header a:focus,
+.pm-hero-copy a, .pm-hero-copy a:hover, .pm-hero-copy a:focus,
+.pm-routes a, .pm-routes a:hover, .pm-routes a:focus { text-decoration: none; }
+
+#header a:focus-visible, .pm-hero-copy a:focus-visible,
+.pm-route:focus-visible, .pm-pause:focus-visible {
+  outline: 2px solid var(--bone); outline-offset: 3px; border-radius: 2px;
+}
+
+.pm-ico { width: var(--icon); height: var(--icon); flex: none; display: block; }
+
+/* the theme's route boxes are replaced by .pm-routes */
+.browse_stock { display: none !important; }
+
+/* ==========================================================================
+   DESKTOP (≥ 992px — the theme's navbar-expand-lg breakpoint)
+   ========================================================================== */
+@media (min-width: 992px) {
+
+  /* ---------------- header: a utility row and a main row, one system ---------------- */
+  #header {
+    /* deslop-ignore-next-line 06 — legibility for the bar over moving footage, not atmosphere */
+    background: linear-gradient(180deg, rgba(10,12,14,.86) 0%, rgba(10,12,14,.74) 70%, rgba(10,12,14,0) 100%) !important;
+    height: calc(var(--hdr-h) + var(--s-6));
+  }
+  #header.sticky {
+    background: rgba(10,12,14,.88) !important; backdrop-filter: var(--glass-blur);
+    height: var(--hdr-h);
+  }
+  #header .header_container { padding: 0 var(--edge) !important; }
+
+  #header nav.navbar {
+    display: grid !important;
+    grid-template-columns: auto auto 1fr;
+    grid-template-rows: var(--util-h) var(--main-h);
+    column-gap: var(--s-5);
+    align-items: center;
+    padding: 0 !important;
+    /* the hairline between the two rows */
+    background: linear-gradient(var(--rule), var(--rule)) 0 var(--util-h) / 100% 1px no-repeat;
+  }
+  #header .logos { display: contents !important; }
+  #header .logos > a.navbar-brand { margin: 0 !important; padding: 0 !important; grid-row: 2; }
+  #header .logos > a.navbar-brand:first-child { grid-column: 1; }
+  #header .logos > a.navbar-brand:nth-child(2) {
+    grid-column: 2; padding-left: var(--s-5) !important; border-left: 1px solid var(--rule);
+    width: auto !important; max-width: none !important;   /* the theme's box was narrower than the ribbon */
+  }
+  #header .desktop_brand_logo { height: 52px; width: auto; }
+  /* a partner, not a footnote. sklubb.png is 229×100 with the ribbon on rows 30–75 only,
+     so the IMAGE is sized for a ~32px ribbon and its empty bands are paid back in margin */
+  #header .logos > a.navbar-brand:nth-child(2) img { height: 72px !important; width: auto !important; max-width: none !important; margin-block: -14px; }
+  #header img.ww { display: none !important; }       /* its words are in the hero now, as text */
+
+  /* every small word in the header speaks one register */
+  #header .buy_sell_trade,
+  #header .header-top a,
+  #menu-header-menu > li > a,
+  #menu-header-menu .sub-menu a {
+    font-family: var(--f) !important; font-weight: 500 !important;
+    text-transform: uppercase !important; letter-spacing: var(--track) !important;
+  }
+
+  /* utility row — left: the lockup */
+  #header .buy_sell_trade {
+    position: static !important; grid-row: 1; grid-column: 1 / 3; justify-self: start;
+    display: flex; align-items: center; justify-content: flex-start !important; gap: var(--s-2);
+    width: auto !important; margin: 0 !important; padding: 0 !important; list-style: none;
+    font-size: var(--t-label) !important; color: var(--bone-72);
+  }
+  #header .buy_sell_trade li { margin: 0 !important; padding: 0 !important; }
+  #header .buy_sell_trade a, #header .buy_sell_trade a:hover { color: var(--bone-86); transition: color var(--d-fast); }
+  #header .buy_sell_trade a:hover { color: var(--bone); }
+
+  /* utility row — right: place, two phones, contact; icon + word, never icon alone */
+  #header .header-top {
+    grid-row: 1; grid-column: 3; justify-self: end;
+    display: flex !important; align-items: center; gap: var(--s-6); margin: 0 !important;
+  }
+  #header .header-top > * { margin: 0 !important; }
+  #header .header-top .visit-location { order: 1; }
+  #header .header-phones { order: 2; display: flex !important; flex-direction: row !important; gap: var(--s-6); }
+  #header .header-top > .phone:not(.header-phones) { order: 3; }
+  #header .header-top a {
+    display: inline-flex !important; align-items: center; gap: var(--s-2);
+    min-height: var(--util-h); color: var(--bone-86) !important;
+    font-size: var(--t-label) !important; transition: color var(--d-fast);
+  }
+  #header .header-top a .phone-text { color: inherit !important; font-family: var(--f) !important; font-weight: 500 !important; font-size: inherit !important; letter-spacing: .06em !important; font-variant-numeric: tabular-nums; }
+  #header .header-top a .pm-ico { color: var(--bone-72); transition: color var(--d-fast); }
+  #header .header-top a:hover, #header .header-top a:hover .pm-ico { color: var(--bone) !important; }
+
+  /* main row — the menu */
+  #header .menu_bar { grid-row: 2; grid-column: 3; justify-self: end; display: flex; align-items: center; }
+  #header .navbar-collapse { display: flex !important; }
+  #menu-header-menu { display: flex; align-items: center; gap: clamp(20px, 2.1vw, 32px); margin: 0; padding: 0; }
+  #menu-header-menu > li { position: relative; padding: 0 !important; margin: 0 !important; }
+  #menu-header-menu > li > a {
+    display: inline-flex !important; align-items: center; gap: var(--s-2);
+    min-height: var(--util-h); padding: 0 !important; white-space: nowrap;
+    font-size: var(--t-nav) !important; color: var(--bone) !important;
+    position: relative; transition: color var(--d-fast);
+  }
+  /* a rule that grows from the left on hover — not Bootstrap's text underline */
+  #menu-header-menu > li > a::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px;
+    background: var(--bone); transform: scaleX(0); transform-origin: left;
+    transition: transform var(--d-ui) var(--ease);
+  }
+  #menu-header-menu > li:hover > a::before,
+  #menu-header-menu > li > a:focus-visible::before { transform: scaleX(1); }
+  /* chevron on the items that open */
+  #menu-header-menu > li.menu-item-has-children > a::after {
+    content: ""; width: 10px; height: 10px; flex: none; position: static; border: 0; margin: 0;
+    background: currentColor; opacity: .72;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 3.5 5 7l3.5-3.5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 3.5 5 7l3.5-3.5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: transform var(--d-ui) var(--ease);
+  }
+  #menu-header-menu > li.menu-item-has-children:hover > a::after,
+  #menu-header-menu > li.menu-item-has-children:focus-within > a::after { transform: rotate(180deg); }
+
+  /* dropdowns — glass, one 44px row per item, keyboard opens them too */
+  #menu-header-menu .sub-menu {
+    display: block !important; position: absolute !important;
+    top: calc(100% + var(--s-2)) !important; left: calc(-1 * var(--s-3)) !important; right: auto !important;
+    min-width: 220px; width: max-content; margin: 0 !important; padding: var(--s-2) !important; list-style: none;
+    /* deslop-ignore-next-line 19 — glass asked for by Alex (17 Dec); the film stays visible behind the menu */
+    background: var(--glass-hi) !important; backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--rule); border-radius: 4px; box-shadow: none !important;
+    opacity: 0; visibility: hidden; transform: translateY(-4px);
+    transition: opacity var(--d-fast) var(--ease), transform var(--d-ui) var(--ease), visibility 0s linear var(--d-ui);
+    z-index: 20;
+  }
+  /* the gap between item and panel stays hoverable */
+  #menu-header-menu .sub-menu::before { content: ""; position: absolute; left: 0; right: 0; top: calc(-1 * var(--s-2) - 1px); height: var(--s-2); }
+  #menu-header-menu > li:hover > .sub-menu,
+  #menu-header-menu > li:focus-within > .sub-menu {
+    opacity: 1; visibility: visible; transform: none;
+    transition: opacity var(--d-fast) var(--ease), transform var(--d-ui) var(--ease), visibility 0s;
+  }
+  #menu-header-menu .sub-menu li { margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; }
+  #menu-header-menu .sub-menu a {
+    display: flex !important; align-items: center; justify-content: space-between; gap: var(--s-5);
+    min-height: 44px; padding: 0 var(--s-3) !important; border-radius: 2px;
+    font-size: var(--t-label) !important; color: var(--bone-86) !important; background: none !important;
+    transition: background-color var(--d-fast), color var(--d-fast);
+  }
+  #menu-header-menu .sub-menu a::after {
+    content: ""; width: 10px; height: 10px; flex: none; background: currentColor;
+    -webkit-mask: var(--chev-r) center / contain no-repeat; mask: var(--chev-r) center / contain no-repeat;
+    opacity: 0; transform: translateX(-4px);
+    transition: opacity var(--d-fast), transform var(--d-ui) var(--ease);
+  }
+  #menu-header-menu .sub-menu a:hover { background: rgba(232,235,237,.08) !important; color: var(--bone) !important; }
+  #menu-header-menu .sub-menu a:hover::after { opacity: 1; transform: none; }
+
+  /* ---------------- the film ---------------- */
+  .banner-section { position: relative; height: 100vh; height: 100svh; min-height: 680px; overflow: hidden; background: var(--ink); }
+  .banner-section .slider,
+  .banner-section .home-slider,
+  .banner-section .owl-stage-outer,
+  .banner-section .owl-stage,
+  .banner-section .owl-item,
+  .banner-section .item { height: 100% !important; }
+  .banner-section video.slide-image {
+    width: 100%; height: 100% !important; display: block;
+    object-fit: cover !important; object-position: 50% 50% !important;
+  }
+  /* the theme owns ::before (flat 0.3 veil) and ::after (450px fade), both z 9.
+     Re-solved: ::before goes; ::after becomes v6's ramp — the picture's own
+     darkening under the claim and the cards, light over the right half. */
+  .banner-section::before { display: none !important; }
+  .banner-section::after {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; height: auto !important;
+    z-index: 2; pointer-events: none;
+    /* deslop-ignore-next-line 06 — measured legibility ramp (v6 shape), not atmosphere */
+    background:
+      radial-gradient(ellipse 56% 50% at 22% 50%, rgba(10,12,14,.74) 0%, rgba(10,12,14,.5) 50%, rgba(10,12,14,0) 100%),
+      linear-gradient(to right, rgba(10,12,14,.36) 0%, rgba(10,12,14,.22) 40%, rgba(10,12,14,0) 64%),
+      linear-gradient(to top, rgba(10,12,14,.86) 0%, rgba(10,12,14,.62) 22%, rgba(10,12,14,.22) 48%, rgba(10,12,14,0) 70%) !important;
+  }
+
+  /* ---------------- claim block ---------------- */
+  .pm-hero-copy {
+    position: absolute; z-index: 5; left: var(--edge); width: min(58vw, 860px);
+    top: var(--hdr-h); bottom: calc(var(--route-h) + var(--foot));
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .pm-contact { display: none; }
+
+  /* ---------------- routes: four glass cards standing on the film ---------------- */
+  .pm-routes {
+    position: absolute; z-index: 5; left: var(--edge); right: var(--edge); bottom: var(--foot);
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4);
+  }
+
+  .pm-pause { position: absolute; z-index: 6; right: var(--edge); bottom: calc(var(--route-h) + var(--foot) + var(--s-5)); }
+}
+
+/* 992–1279: eight items in tracked caps and two logos do not share one row —
+   the menu takes a row of its own; the cards go two by two. */
+/* 992–1439: the partner ribbon at its new size and eight tracked items
+   overlap below 1440 (measured) — the menu takes a row of its own there. */
+@media (min-width: 992px) and (max-width: 1439.98px) {
+  :root { --nav-h: 44px; --hdr-h: calc(var(--util-h) + var(--main-h) + var(--nav-h)); }
+  #header nav.navbar { grid-template-rows: var(--util-h) var(--main-h) var(--nav-h); }
+  #header .menu_bar { grid-row: 3; grid-column: 1 / -1; justify-self: stretch; }
+  #header .navbar-collapse { width: 100%; }
+  #menu-header-menu { width: 100%; justify-content: space-between; }
+  /* the menu row sits low in the bar — the ramp holds its weight down to the row's foot */
+  /* deslop-ignore-next-line 06 — legibility for the third row over moving footage */
+  #header { background: linear-gradient(180deg, rgba(10,12,14,.86) 0%, rgba(10,12,14,.8) 84%, rgba(10,12,14,0) 100%) !important; }
+}
+@media (min-width: 992px) and (max-width: 1279.98px) {
+  :root { --card-h: 88px; --route-h: calc(2 * var(--card-h) + var(--s-3)); }
+  #header .header-top, #header .header-phones { gap: var(--s-5); }
+  .pm-routes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+  .pm-route { min-height: var(--card-h) !important; }
+}
+
+/* ---------------- claim, lead, facts (both widths) ---------------- */
+.pm-claim {
+  margin: 0; font-family: var(--f-disp); font-weight: 600; text-transform: uppercase;
+  font-size: var(--t-mega); line-height: .92; letter-spacing: -0.012em; color: var(--bone);
+}
+.pm-claim span { display: block; }                    /* authored break: A BOHEMIAN / CAR PLACE */
+.pm-lead {
+  margin: var(--s-6) 0 0; max-width: 26ch;
+  font-family: var(--f); font-weight: 300; font-size: var(--t-mid); line-height: 1.25; color: var(--bone-86);
+}
+.pm-facts {
+  margin: var(--s-5) 0 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6);
+  font-family: var(--f); font-weight: 500; font-size: var(--t-label);
+  letter-spacing: var(--track); text-transform: uppercase; color: var(--bone-72);
+}
+
+/* ---------------- route card (both widths) ---------------- */
+.pm-route {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-3);
+  min-height: var(--route-h); padding: var(--s-5);
+  /* deslop-ignore-next-line 19 — frosted glass asked for by Alex (17 Dec): the film reads through the doors */
+  background: var(--glass); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--rule); border-radius: 4px;
+  color: var(--bone);
+}
+/* deslop-ignore-next-line 19 — the solid fallback for browsers without glass */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .pm-route { background: rgba(10,12,14,.78); }
+}
+/* deslop-ignore-next-line 10 — a fact line set UNDER the name, not a kicker restating it */
+.pm-route__k {                     /* the fact under the name — not a kicker above it */
+  font-family: var(--f); font-weight: 400; font-size: var(--t-label);
+  letter-spacing: .04em; color: var(--gold);
+}
+.pm-route__v {
+  display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4);
+  font-family: var(--f-disp); font-weight: 600; font-size: var(--t-route);
+  line-height: 1; text-transform: uppercase; letter-spacing: .01em; color: var(--bone);
+}
+.pm-route__v i {                  /* chevron, the same glyph the menu uses, turned right */
+  width: 14px; height: 14px; flex: none; align-self: center;
+  background: currentColor; -webkit-mask: var(--chev-r) center / contain no-repeat; mask: var(--chev-r) center / contain no-repeat;
+  transition: transform var(--d-ui) var(--ease);
+}
+.pm-route:hover, .pm-route:focus-visible { background: var(--glass-hi); color: var(--bone); }
+/* hover: a soft light rides the edge under the pointer (21st.dev "glowing effect" /
+   border-beam family, ported to plain CSS). ::after is a 1px ring masked out of a
+   radial light; ::before is a faint wash of the same light inside the glass.
+   Both fade in — no line is drawn, nothing has a hard start or end. */
+@property --mx { syntax: "<length-percentage>"; inherits: true; initial-value: 30%; }
+@property --my { syntax: "<length-percentage>"; inherits: true; initial-value: 0%; }
+.pm-route {
+  isolation: isolate;
+  transition: background-color var(--d-recede) var(--ease-soft), border-color var(--d-recede) var(--ease-soft),
+              --mx var(--d-follow) var(--ease), --my var(--d-follow) var(--ease),
+              transform var(--d-recede) var(--ease-soft), opacity var(--d-recede) var(--ease-soft), box-shadow var(--d-recede) var(--ease-soft);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pm-route:hover, .pm-route:focus-visible {     /* the door comes to the hand; its shadow says how far */
+    transform: translateY(var(--lift));
+    box-shadow: 0 18px 36px -12px rgba(10,12,14,.7);
+  }
+}
+/* hover-reveal (21st.dev "HoverRevealCards", ported to plain CSS): while one door is
+   under the hand or the focus, the other three step back — dimmer, a touch smaller. :has() so the gaps between cards never dim all four. */
+.pm-routes:has(.pm-route:hover, .pm-route:focus-visible) .pm-route:not(:hover):not(:focus-visible) {
+  opacity: var(--recede-o); transform: scale(var(--recede-s));
+}
+@media (prefers-reduced-motion: reduce) {     /* the step back stays, as a dim only */
+  .pm-routes:has(.pm-route:hover, .pm-route:focus-visible) .pm-route:not(:hover):not(:focus-visible) { transform: none; }
+}
+.pm-route::before, .pm-route::after {
+  content: ""; position: absolute; pointer-events: none; border-radius: inherit;
+  opacity: 0; transition: opacity var(--d-glow) var(--ease-soft);
+}
+.pm-route::after {                 /* the ring */
+  inset: -1px; padding: 1px;
+  background: radial-gradient(var(--glow-r) circle at var(--mx) var(--my),
+    rgba(232,235,237,.9) 0%, rgba(232,235,237,.42) 32%, rgba(202,145,43,.18) 58%, rgba(232,235,237,0) 78%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.pm-route::before {                /* the wash */
+  inset: 0; z-index: -1;
+  background: radial-gradient(calc(var(--glow-r) * 1.6) circle at var(--mx) var(--my),
+    rgba(232,235,237,.08) 0%, rgba(232,235,237,0) 70%);
+}
+.pm-route:hover, .pm-route:focus-visible { border-color: rgba(232,235,237,.22); }
+.pm-route:hover::before, .pm-route:hover::after,
+.pm-route:focus-visible::before, .pm-route:focus-visible::after { opacity: 1; }
+
+/* ---------------- pause control (WCAG 2.2.2) ---------------- */
+.pm-pause {                       /* a whisper, not a control panel: no box, no glass */
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 0 var(--s-2); margin-right: calc(-1 * var(--s-2)); cursor: pointer;
+  background: none; border: 0; border-radius: 2px; color: var(--bone-72);
+  font-family: var(--f); font-weight: 500; font-size: var(--t-label);
+  letter-spacing: var(--track); text-transform: uppercase;
+  transition: color var(--d-fast);
+}
+.pm-pause:hover { color: var(--bone); }
+.pm-pause svg { width: 8px; height: 8px; fill: currentColor; }
+.pm-pause .i-play { display: none; }
+.pm-pause[aria-pressed="true"] .i-play { display: block; }
+.pm-pause[aria-pressed="true"] .i-pause { display: none; }
+
+/* ==========================================================================
+   MOBILE (< 992px) — recomposed, not shrunk:
+   bar → film (4:3, uncovered) → claim → lead → facts → contacts → four doors
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  :root { --edge: 16px; --main-h: 72px; --route-h: 84px; }
+
+  #header { background: var(--ink) !important; height: var(--main-h); }
+  #header.sticky { background: var(--ink) !important; }
+  #header .header_container { padding: 0 var(--edge) !important; height: 100%; }
+  #header nav.navbar { height: 100%; padding: 0 !important; align-items: center; }
+  #header .logos { gap: var(--s-4) !important; }
+  #header .logos > a.navbar-brand { margin: 0 !important; padding: 0 !important; }
+  #header .desktop_brand_logo { height: 40px; width: auto; }
+  #header .logos > a.navbar-brand:nth-child(2) img { height: 56px !important; width: auto !important; max-width: none !important; margin-block: -10px; }
+  #header img.ww, #header .buy_sell_trade, #header .header-top { display: none !important; }
+  #header .navbar-toggler { top: 50% !important; transform: translateY(-50%); }
+
+  .banner-section { padding-top: var(--main-h); background: var(--ink); }
+  .banner-section::before, .banner-section::after { display: none !important; }
+  .banner-section video.slide-image {
+    width: 100%; height: auto !important; aspect-ratio: 4 / 3; display: block;
+    object-fit: cover !important; object-position: 50% 50% !important;
+  }
+  .banner-section .owl-stage-outer { height: auto !important; }
+
+  .pm-hero-copy { position: relative; z-index: 5; padding: var(--s-6) var(--edge) 0; background: var(--ink); }
+  .pm-lead { margin-top: var(--s-5); }
+  .pm-facts { flex-direction: column; gap: var(--s-1); margin-top: var(--s-4); }
+  .pm-contact { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); margin: var(--s-4) 0 0; padding: 0; }
+  .pm-contact a {
+    display: inline-flex; align-items: center; min-height: 44px;
+    font-family: var(--f); font-weight: 500; font-size: var(--t-nav);
+    letter-spacing: .06em; text-transform: uppercase; color: var(--bone) !important;
+    font-variant-numeric: tabular-nums;
+    text-decoration: underline !important; text-decoration-color: var(--rule-hi) !important; text-underline-offset: 5px;
+  }
+  .pm-contact a:hover { text-decoration-color: var(--bone) !important; }
+
+  .pm-routes {
+    position: relative; z-index: 5; display: grid; gap: var(--s-2);
+    padding: var(--s-5) var(--edge) var(--s-7); background: var(--ink);
+  }
+  .pm-route { min-height: var(--route-h); padding: var(--s-3) var(--s-4) var(--s-4); background: var(--ink-2); backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+  .pm-pause {
+    position: absolute; z-index: 6; right: var(--s-3);
+    top: calc(var(--main-h) + 75vw - 44px - var(--s-3));
+    padding: 0 var(--s-2); margin: 0; justify-content: center;
+    background: rgba(10,12,14,.55); color: var(--bone);
+  }
+}
+
+/* ==========================================================================
+   INTRO — once, on load. The words rise in reading order, then the four doors
+   step up from the foot of the frame one by one. Header is never animated:
+   the menu works from the first frame.
+   fill-mode BACKWARDS only: the start state holds during the delay, and the
+   animation lets go of transform/opacity when it ends, so the cards' hover
+   transitions are never owned by a finished entrance (anti-patterns U20).
+   ========================================================================== */
+:root {
+  --in-dur:   900ms;
+  --in-ease:  cubic-bezier(.16, 1, .3, 1);
+  --in-rise:  40px;
+  --in-step:  120ms;               /* the stair between one door and the next */
+  --in-cards: 760ms;               /* first door starts after the words */
+}
+@keyframes pm-rise { from { opacity: 0; transform: translate3d(0, var(--in-rise), 0); } to { opacity: 1; transform: none; } }
+@keyframes pm-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.pm-claim span, .pm-lead, .pm-facts, .pm-route {
+  animation: pm-rise var(--in-dur) var(--in-ease) backwards;
+}
+.pm-claim span:nth-child(1) { animation-delay: 150ms; }
+.pm-claim span:nth-child(2) { animation-delay: 270ms; }
+.pm-lead                    { animation-delay: 450ms; }
+.pm-facts                   { animation-delay: 570ms; }
+.pm-route:nth-child(1) { animation-delay: var(--in-cards); }
+.pm-route:nth-child(2) { animation-delay: calc(var(--in-cards) + 1 * var(--in-step)); }
+.pm-route:nth-child(3) { animation-delay: calc(var(--in-cards) + 2 * var(--in-step)); }
+.pm-route:nth-child(4) { animation-delay: calc(var(--in-cards) + 3 * var(--in-step)); }
+.pm-pause { animation: pm-fade 600ms ease-out backwards; animation-delay: calc(var(--in-cards) + 5 * var(--in-step)); }
+.pm-contact { animation: pm-rise var(--in-dur) var(--in-ease) backwards; animation-delay: 690ms; }
+
+/* ---- reduced motion: the film holds on its first frame (JS); transitions go ---- */
+@media (prefers-reduced-motion: reduce) {
+  #header *, .pm-route, .pm-route *, .pm-route::before, .pm-route::after, .pm-pause, #menu-header-menu .sub-menu { transition: none !important; }
+  .pm-claim span, .pm-lead, .pm-facts, .pm-contact, .pm-route, .pm-pause { animation: none !important; }
+}

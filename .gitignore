@@ -34,3 +34,9 @@ EXTRA IMAGES TO USE NO GIT/
 LAYOUT * NO GIT/
 screencapture-*.png
 4.png
+
+# ______CURRENT SITE: the client's raw hero film (128MB, over GitHub's limit) and
+# the old 80MB welcome film stay local; the encoded cuts in new video/ are committed.
+______CURRENT SITE/new video/Patton Website-T.mp4
+______CURRENT SITE/assets/www.pattonmotors.com/wp-content/uploads/welcomevid.mp4
+______CURRENT SITE/_live-fullpage-1440.png

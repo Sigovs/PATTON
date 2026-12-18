@@ -1,0 +1,8 @@
+@font-face {
+  font-family: 'Lobster';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts.gstatic.com/l/font-3f34c9.woff2) format('woff2');
+  unicode-range: U+49, U+61, U+67, U+6d-6e, U+72-74;
+}

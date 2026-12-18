@@ -1,0 +1,160 @@
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-BlackItalic.woff2') format('woff2'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-BlackItalic.woff') format('woff'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-BlackItalic.ttf') format('truetype');
+    font-weight: 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-Black.woff2') format('woff2'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-Black.woff') format('woff'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-Black.ttf') format('truetype');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('HelveticaNeue-Bold.woff2') format('woff2'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-Bold.woff') format('woff'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-BoldItalic.woff2') format('woff2'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-BoldItalic.woff') format('woff'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-BoldItalic.ttf') format('truetype');
+    font-weight: bold;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-Heavy.woff2') format('woff2'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-Heavy.woff') format('woff'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-Heavy.ttf') format('truetype');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-HeavyItalic.woff2') format('woff2'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-HeavyItalic.woff') format('woff'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-HeavyItalic.ttf') format('truetype');
+    font-weight: 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('HelveticaNeue-Italic.woff2') format('woff2'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-Italic.woff') format('woff'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-Italic.ttf') format('truetype');
+    font-weight: normal;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('HelveticaNeue-Light.woff2') format('woff2'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-Light.woff') format('woff'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-LightItalic.woff2') format('woff2'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-LightItalic.woff') format('woff'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-LightItalic.ttf') format('truetype');
+    font-weight: 300;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('HelveticaNeue-Medium.woff2') format('woff2'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-Medium.woff') format('woff'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-MediumItalic.woff2') format('woff2'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-MediumItalic.woff') format('woff'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-MediumItalic.ttf') format('truetype');
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-ThinItalic.woff2') format('woff2'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-ThinItalic.woff') format('woff'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-ThinItalic.ttf') format('truetype');
+    font-weight: 100;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('HelveticaNeue-UltraLight.woff2') format('woff2'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-UltraLight.woff') format('woff'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-UltraLight.ttf') format('truetype');
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('HelveticaNeue-Roman.woff2') format('woff2'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-Roman.woff') format('woff'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-Roman.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-UltraLightItalic.woff2') format('woff2'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-UltraLightItalic.woff') format('woff'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-UltraLightItalic.ttf') format('truetype');
+    font-weight: 200;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-Thin.woff2') format('woff2'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-Thin.woff') format('woff'),
+        url('https://www.pattonmotors.com/wp-content/themes/aanWordpress/assets/fonts/HelveticaNeue-Thin.ttf') format('truetype');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
