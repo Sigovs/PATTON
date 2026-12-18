@@ -4,6 +4,7 @@
    3. prefers-reduced-motion: the film holds on its first frame, Lenis is not constructed.
    4. Lenis smooth scroll (anchors on), otherwise. */
 (function () {
+  document.documentElement.classList.add('pm-js');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var btn = document.querySelector('.pm-pause');
 
@@ -19,7 +20,18 @@
     return document.querySelector('.banner-section .owl-item.active video.slide-image') || films()[0];
   }
 
+  /* the theme's Owl carousel auto-advances every 5s onto a clone of the one slide —
+     the film froze and Pause drove the wrong video. One slide: no advancing. */
+  function holdCarousel() {
+    if (!window.jQuery) return;
+    var $s = window.jQuery('.home-slider'), owl = $s.data('owl.carousel');
+    if (!owl) return;
+    owl.settings.autoplay = false; owl.options.autoplay = false;
+    $s.trigger('stop.owl.autoplay');
+  }
+
   function settle() {
+    holdCarousel();
     var main = live();
     films().forEach(function (v) {
       v.muted = true;
@@ -27,13 +39,15 @@
     });
     if (!main) return;
     if (reduce.matches) { main.pause(); main.currentTime = 0; setPressed(true); }
-    else if (!btn || btn.getAttribute('aria-pressed') !== 'true') { var p = main.play(); if (p) p.catch(function () {}); }
+    else if (!btn || btn.getAttribute('data-state') !== 'paused') { var p = main.play(); if (p) p.catch(function () {}); }
   }
 
   function setPressed(paused) {
     if (!btn) return;
-    btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    /* the visible word and the accessible name say the same thing (WCAG 2.5.3) */
+    btn.setAttribute('data-state', paused ? 'paused' : 'playing');
     btn.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
+    var t = btn.querySelector('.pm-pause__t'); if (t) t.textContent = paused ? 'Play' : 'Pause';
   }
 
   if (btn) {
@@ -57,6 +71,8 @@
     card.addEventListener('pointermove', function (e) { at(e, false); });
   });
 
+  if (document.readyState !== 'loading') holdCarousel();
+  else document.addEventListener('DOMContentLoaded', function () { setTimeout(holdCarousel, 0); });
   window.addEventListener('load', settle);
   setTimeout(settle, 1200);              /* owl finishes cloning after load */
   reduce.addEventListener && reduce.addEventListener('change', settle);

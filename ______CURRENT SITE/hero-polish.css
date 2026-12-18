@@ -7,7 +7,7 @@
      display  — Oswald 600, uppercase              (claim, route names)
      labels   — Roboto Condensed 500, tracked caps (nav, utility, route labels)
      language — Roboto Condensed 300               (the one sentence)
-   Gold lives in the logo and nowhere else.
+   Gold: the logo and the fact line under each route name — never a fill, never meaning on its own.
    Loads AFTER the theme's style.css. Every value resolves to a token below.
    ========================================================================== */
 
@@ -19,6 +19,7 @@
   --bone-86:  rgba(232, 235, 237, .86);
   --bone-72:  rgba(232, 235, 237, .72);
   --rule:     rgba(232, 235, 237, .16);
+  --seam: #2A2A2A;                 /* the client page's first ground below the hero */
   --rule-hi:  rgba(232, 235, 237, .38);
   --gold:     #CA912B;            /* the logo's modal stop; outside the logo only on the route facts */
   --chev-r:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3.5 1.5 7 5 3.5 8.5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -138,7 +139,7 @@
     font-size: var(--t-label) !important; color: var(--bone-72);
   }
   #header .buy_sell_trade li { margin: 0 !important; padding: 0 !important; }
-  #header .buy_sell_trade a, #header .buy_sell_trade a:hover { color: var(--bone-86); transition: color var(--d-fast); }
+  #header .buy_sell_trade a, #header .buy_sell_trade a:hover { display: inline-flex; align-items: center; min-height: var(--util-h); color: var(--bone-86); transition: color var(--d-fast); }
   #header .buy_sell_trade a:hover { color: var(--bone); }
 
   /* utility row — right: place, two phones, contact; icon + word, never icon alone */
@@ -147,9 +148,7 @@
     display: flex !important; align-items: center; gap: var(--s-6); margin: 0 !important;
   }
   #header .header-top > * { margin: 0 !important; }
-  #header .header-top .visit-location { order: 1; }
-  #header .header-phones { order: 2; display: flex !important; flex-direction: row !important; gap: var(--s-6); }
-  #header .header-top > .phone:not(.header-phones) { order: 3; }
+  #header .header-phones { display: flex !important; flex-direction: row !important; gap: var(--s-6); }
   #header .header-top a {
     display: inline-flex !important; align-items: center; gap: var(--s-2);
     min-height: var(--util-h); color: var(--bone-86) !important;
@@ -162,7 +161,8 @@
   /* main row — the menu */
   #header .menu_bar { grid-row: 2; grid-column: 3; justify-self: end; display: flex; align-items: center; }
   #header .navbar-collapse { display: flex !important; }
-  #menu-header-menu { display: flex; align-items: center; gap: clamp(20px, 2.1vw, 32px); margin: 0; padding: 0; }
+  #menu-header-menu { display: flex; align-items: center; gap: var(--s-5); margin: 0; padding: 0; }
+  @media (min-width: 1440px) { #menu-header-menu { gap: var(--s-6); } }
   #menu-header-menu > li { position: relative; padding: 0 !important; margin: 0 !important; }
   #menu-header-menu > li > a {
     display: inline-flex !important; align-items: center; gap: var(--s-2);
@@ -245,6 +245,7 @@
     z-index: 2; pointer-events: none;
     /* deslop-ignore-next-line 06 — measured legibility ramp (v6 shape), not atmosphere */
     background:
+      linear-gradient(to top, var(--seam) 0, rgba(42,42,42,0) 72px),
       radial-gradient(ellipse 56% 50% at 22% 50%, rgba(10,12,14,.74) 0%, rgba(10,12,14,.5) 50%, rgba(10,12,14,0) 100%),
       linear-gradient(to right, rgba(10,12,14,.36) 0%, rgba(10,12,14,.22) 40%, rgba(10,12,14,0) 64%),
       linear-gradient(to top, rgba(10,12,14,.86) 0%, rgba(10,12,14,.62) 22%, rgba(10,12,14,.22) 48%, rgba(10,12,14,0) 70%) !important;
@@ -263,6 +264,7 @@
     position: absolute; z-index: 5; left: var(--edge); right: var(--edge); bottom: var(--foot);
     display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4);
   }
+  @media (min-width: 1440px) { .pm-routes { gap: var(--s-5); } }   /* below 1440 the names need the 8px back to stay on one line */
 
   .pm-pause { position: absolute; z-index: 6; right: var(--edge); bottom: calc(var(--route-h) + var(--foot) + var(--s-5)); }
 }
@@ -282,10 +284,10 @@
   #header { background: linear-gradient(180deg, rgba(10,12,14,.86) 0%, rgba(10,12,14,.8) 84%, rgba(10,12,14,0) 100%) !important; }
 }
 @media (min-width: 992px) and (max-width: 1279.98px) {
-  :root { --card-h: 88px; --route-h: calc(2 * var(--card-h) + var(--s-3)); }
+  :root { --card-h: 88px; --route-h: calc(2 * var(--card-h) + var(--s-4)); }
   #header .header-top, #header .header-phones { gap: var(--s-5); }
-  .pm-routes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
-  .pm-route { min-height: var(--card-h) !important; }
+  .pm-routes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+  .pm-route { min-height: var(--card-h) !important; height: var(--card-h); padding: var(--s-4) var(--s-5); }
 }
 
 /* ---------------- claim, lead, facts (both widths) ---------------- */
@@ -382,18 +384,20 @@
 
 /* ---------------- pause control (WCAG 2.2.2) ---------------- */
 .pm-pause {                       /* a whisper, not a control panel: no box, no glass */
-  display: inline-flex; align-items: center; gap: 6px;
+  display: inline-flex; align-items: center; gap: var(--s-2);
   min-height: 44px; padding: 0 var(--s-2); margin-right: calc(-1 * var(--s-2)); cursor: pointer;
-  background: none; border: 0; border-radius: 2px; color: var(--bone-72);
+  background: none; border: 0; border-radius: 2px; color: var(--bone);
+  /* the film is bright under it at some widths: a halo, not a plate */
+  text-shadow: 0 0 6px rgba(10,12,14,.9), 0 0 16px rgba(10,12,14,.7);
   font-family: var(--f); font-weight: 500; font-size: var(--t-label);
   letter-spacing: var(--track); text-transform: uppercase;
   transition: color var(--d-fast);
 }
-.pm-pause:hover { color: var(--bone); }
-.pm-pause svg { width: 8px; height: 8px; fill: currentColor; }
+.pm-pause svg { width: 8px; height: 8px; fill: currentColor; filter: drop-shadow(0 0 4px rgba(10,12,14,.9)); }
 .pm-pause .i-play { display: none; }
-.pm-pause[aria-pressed="true"] .i-play { display: block; }
-.pm-pause[aria-pressed="true"] .i-pause { display: none; }
+.pm-pause[data-state="paused"] .i-play { display: block; }
+.pm-pause[data-state="paused"] .i-pause { display: none; }
+html:not(.pm-js) .pm-pause { display: none !important; }   /* no script, no control that does nothing */
 
 /* ==========================================================================
    MOBILE (< 992px) — recomposed, not shrunk:
@@ -407,11 +411,11 @@
   #header .header_container { padding: 0 var(--edge) !important; height: 100%; }
   #header nav.navbar { height: 100%; padding: 0 !important; align-items: center; }
   #header .logos { gap: var(--s-4) !important; }
-  #header .logos > a.navbar-brand { margin: 0 !important; padding: 0 !important; }
+  #header .logos > a.navbar-brand { margin: 0 !important; padding: 0 !important; min-height: 44px; display: inline-flex !important; align-items: center; }
   #header .desktop_brand_logo { height: 40px; width: auto; }
   #header .logos > a.navbar-brand:nth-child(2) img { height: 56px !important; width: auto !important; max-width: none !important; margin-block: -10px; }
   #header img.ww, #header .buy_sell_trade, #header .header-top { display: none !important; }
-  #header .navbar-toggler { top: 50% !important; transform: translateY(-50%); }
+  #header .navbar-toggler { top: 50% !important; transform: translateY(-50%); min-height: 44px; min-width: 44px; }
 
   .banner-section { padding-top: var(--main-h); background: var(--ink); }
   .banner-section::before, .banner-section::after { display: none !important; }
@@ -423,7 +427,7 @@
 
   .pm-hero-copy { position: relative; z-index: 5; padding: var(--s-6) var(--edge) 0; background: var(--ink); }
   .pm-lead { margin-top: var(--s-5); }
-  .pm-facts { flex-direction: column; gap: var(--s-1); margin-top: var(--s-4); }
+  .pm-facts { flex-direction: column; gap: var(--s-2); margin-top: var(--s-4); }
   .pm-contact { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); margin: var(--s-4) 0 0; padding: 0; }
   .pm-contact a {
     display: inline-flex; align-items: center; min-height: 44px;
@@ -435,8 +439,9 @@
   .pm-contact a:hover { text-decoration-color: var(--bone) !important; }
 
   .pm-routes {
-    position: relative; z-index: 5; display: grid; gap: var(--s-2);
-    padding: var(--s-5) var(--edge) var(--s-7); background: var(--ink);
+    position: relative; z-index: 5; display: grid; gap: var(--s-4);
+    padding: var(--s-5) var(--edge) var(--s-7);
+    background: linear-gradient(to bottom, var(--ink) calc(100% - 64px), var(--seam));   /* settles into the page below */
   }
   .pm-route { min-height: var(--route-h); padding: var(--s-3) var(--s-4) var(--s-4); background: var(--ink-2); backdrop-filter: none; -webkit-backdrop-filter: none; }
 
@@ -444,8 +449,9 @@
     position: absolute; z-index: 6; right: var(--s-3);
     top: calc(var(--main-h) + 75vw - 44px - var(--s-3));
     padding: 0 var(--s-2); margin: 0; justify-content: center;
-    background: rgba(10,12,14,.55); color: var(--bone);
   }
+  /* the 4:3 strip puts the word on the showroom's white floor — a denser shade there */
+  html .pm-pause::before { background: radial-gradient(closest-side, rgba(10,12,14,.84) 0%, rgba(10,12,14,.62) 55%, rgba(10,12,14,0) 100%); }
 }
 
 /* ==========================================================================
@@ -477,6 +483,11 @@
 .pm-route:nth-child(2) { animation-delay: calc(var(--in-cards) + 1 * var(--in-step)); }
 .pm-route:nth-child(3) { animation-delay: calc(var(--in-cards) + 2 * var(--in-step)); }
 .pm-route:nth-child(4) { animation-delay: calc(var(--in-cards) + 3 * var(--in-step)); }
+.pm-pause { isolation: isolate; }
+.pm-pause::before {                /* a feathered patch of shade under the word: no edge, so no box */
+  content: ""; position: absolute; inset: -14px -24px; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(10,12,14,.72) 0%, rgba(10,12,14,.5) 55%, rgba(10,12,14,0) 100%);
+}
 .pm-pause { animation: pm-fade 600ms ease-out backwards; animation-delay: calc(var(--in-cards) + 5 * var(--in-step)); }
 .pm-contact { animation: pm-rise var(--in-dur) var(--in-ease) backwards; animation-delay: 690ms; }
 
